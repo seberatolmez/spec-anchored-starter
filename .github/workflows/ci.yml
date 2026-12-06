@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  test-and-validate:
+    name: Unit Tests & OpenSpec E2E
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run unit tests
+        run: node --test tests/*.test.mjs
+
+      - name: Install OpenSpec CLI
+        run: npm install -g @fission-ai/openspec@latest
+
+      - name: Run E2E overlay, evals smoke, and strict OpenSpec validation
+        run: |
+          rm -rf /tmp/sas-ci
+          node scripts/apply.mjs --target /tmp/sas-ci --preset ts-nextjs,ai-evals --project-name demo-app
+          (cd /tmp/sas-ci && node evals/run.mjs --mock)
+          cp -r examples/01-greenfield-mvp /tmp/sas-ci/openspec/changes/01-greenfield-mvp
+          cp -r examples/02-brownfield-feature /tmp/sas-ci/openspec/changes/02-brownfield-feature
+          cp -r examples/03-safe-refactor /tmp/sas-ci/openspec/changes/03-safe-refactor
+          (cd /tmp/sas-ci && openspec validate --all --strict)

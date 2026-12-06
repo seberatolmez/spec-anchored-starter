@@ -1,0 +1,15 @@
+{
+  "name": "java-spring",
+  "description": "Java / Spring Boot backend and brownfield/fork guardrails",
+  "commands": [
+    "- Test: `mvn test` (or `./mvnw test`; match the repo's configured JDK toolchain)",
+    "- Full verify: `mvn verify`",
+    "- Package: `mvn -DskipTests package`"
+  ],
+  "contextLines": [
+    "Stack: Java / Spring Boot / Maven.",
+    "Brownfield & fork rules: preserve upstream upgrade paths and public REST/DTO contracts unless a delta spec explicitly modifies them.",
+    "Check Java toolchain version (JDK 17 vs 21) and never mutate unrelated core/upstream files.",
+    "See docs/architecture/backend-standards.md for service, transaction, and migration rules."
+  ]
+}

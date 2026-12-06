@@ -1,0 +1,15 @@
+{
+  "name": "ts-nextjs",
+  "description": "TypeScript / Next.js web application and UI standards",
+  "commands": [
+    "- Install: `pnpm install`",
+    "- Lint & Typecheck: `pnpm lint && pnpm typecheck`",
+    "- Test: `pnpm test`",
+    "- Build: `pnpm build`"
+  ],
+  "contextLines": [
+    "Stack: TypeScript (strict), Next.js App Router, pnpm.",
+    "Frontend rules: validate inputs with schema (e.g., zod), keep server/client boundaries explicit, and verify typecheck + build before marking UI tasks complete.",
+    "See docs/architecture/frontend-standards.md for UI and routing boundaries."
+  ]
+}

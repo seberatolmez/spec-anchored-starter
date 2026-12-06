@@ -1,0 +1,12 @@
+{
+  "name": "ai-evals",
+  "description": "Runnable LLM / AI evaluation harness with JSONL datasets and CI reporting",
+  "commands": [
+    "- Eval smoke (mock): `node evals/run.mjs --mock`",
+    "- Eval live: `node evals/run.mjs`"
+  ],
+  "contextLines": [
+    "AI / LLM evaluation: behavioral changes to prompts, retrieval, tools, or guardrails must be backed by cases in evals/datasets/.",
+    "Run node evals/run.mjs --mock in CI and wire a real model adapter before shipping prompt/agent changes."
+  ]
+}
